@@ -8,25 +8,43 @@ const socials = {
   telegram: '/telegram',
   twitter: '/twitter',
 }
+
+const images = [
+  {
+    src: '/soren_by_strawbuntiny.webp',
+    artist: 'strawbuntiny',
+    alt: 'chibi soren inside a gacha ball',
+  },
+]
+// const randomImage = images[Math.floor(Math.random() * images.length)]
+const randomImage = images[0]
 ---
 
-<div
-  class="text-zinc-200 flex flex-col justify-center items-center h-screen bg-gradient-to-br from-orange-600 to-yellow-500 select-none pb-5"
->
-  <h1 class="text-6xl font-bold">hi! i'm soren</h1>
-  <ul class="flex flex-row gap-4 mt-2">
-    {
-      Object.entries(socials).map(([key, href]) => (
+<div class="fixed inset-0 text-zinc-200 flex flex-col justify-center items-center bg-linear-to-br from-orange-600 to-yellow-500 select-none pb-12">
+  <div class="w-96 flex flex-col justify-center items-center">
+    <div class="group relative w-full px-12 pb-4" tabindex="0">
+      <img
+        src={randomImage.src}
+        alt={randomImage.alt + ', by ' + randomImage.artist}
+        class="w-full aspect-square rounded-xl pointer-events-none [image-rendering:pixelated]"
+      />
+      <span class="absolute bottom-5 left-13 rounded-lg bg-black/40 px-2 py-0.5 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+        🎨 {randomImage.artist}
+      </span>
+    </div>
+    <h1 class="text-6xl font-bold">hi! i'm soren</h1>
+    <ul class="flex flex-row gap-4 mt-2">
+      {Object.entries(socials).map(([key, href]) => (
         <li>
           <SocialButton icon={key} href={href} />
         </li>
-      ))
-    }
-  </ul>
+      ))}
+    </ul>
+  </div>
 
-  <div class="absolute bottom-0 right-0 w-28 overflow-hidden">
+  <!-- <div class="absolute bottom-0 right-0 w-28 overflow-hidden">
     <div id="half-soren" class="transition-transform duration-500 ease-in-out hidden">
-      <img src="/half_soren.png" alt="soren's half?" class="rounded-tl-xl" />
+      <img src="/half_soren.webp" alt="soren's half?" class="rounded-tl-xl" />
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
@@ -73,5 +91,5 @@ const socials = {
         honeyY = data.y
       })
     </script>
-  </div>
+  </div> -->
 </div>
