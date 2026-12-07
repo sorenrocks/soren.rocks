@@ -5,6 +5,10 @@ import tailwindcss from '@tailwindcss/vite'
 import icon from 'astro-icon'
 
 export default defineConfig({
+  build: {
+    inlineStylesheets: 'always',
+  },
+
   redirects: {
     // socials
     '/bsky': 'https://bsky.app/profile/soren.rocks',
