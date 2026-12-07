@@ -27,12 +27,13 @@ const randomImage = images[0]
         src={randomImage.src}
         alt={randomImage.alt + ', by ' + randomImage.artist}
         class="w-full aspect-square rounded-xl pointer-events-none [image-rendering:pixelated]"
+        fetchpriority="high"
       />
       <span class="absolute bottom-5 left-13 rounded-lg bg-black/40 px-2 py-0.5 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">
         🎨 {randomImage.artist}
       </span>
     </div>
-    <h1 class="text-6xl font-bold">hi! i'm soren</h1>
+    <h1 class="text-6xl font-bold whitespace-nowrap tracking-tight">hi! i'm soren</h1>
     <ul class="flex flex-row gap-4 mt-2">
       {Object.entries(socials).map(([key, href]) => (
         <li>

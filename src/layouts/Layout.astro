@@ -1,5 +1,10 @@
 ---
-import '@fontsource-variable/roboto-slab'
+interface Props {
+  title?: string
+  description: string
+}
+
+const { title = 'soren', description } = Astro.props
 ---
 
 <!doctype html>
@@ -7,7 +12,9 @@ import '@fontsource-variable/roboto-slab'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>soren</title>
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <slot />
